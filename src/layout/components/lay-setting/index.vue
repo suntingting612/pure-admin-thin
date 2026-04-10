@@ -236,6 +236,26 @@ const markOptions = computed<Array<OptionsType>>(() => {
   ];
 });
 
+const topMenuStyleOptions = computed<Array<OptionsType>>(() => {
+  return [
+    {
+      label: "分栏",
+      tip: "顶部一级+侧边多列，适合复杂菜单",
+      value: "mix"
+    },
+    {
+      label: "下拉",
+      tip: "顶部悬浮下拉，适合轻量导航",
+      value: "horizontal"
+    }
+  ];
+});
+
+function topMenuStyleChange({ option }) {
+  const { value } = option;
+  setLayoutModel(value);
+}
+
 /** 设置导航模式 */
 function setLayoutModel(layout: string) {
   layoutTheme.value.layout = layout;
@@ -393,6 +413,17 @@ onUnmounted(() => removeMatchMedia);
           <div />
         </li>
       </ul>
+
+      <template v-if="device !== 'mobile'">
+        <p :class="['mt-4!', pClass]">顶部菜单样式</p>
+        <Segmented
+          resize
+          class="select-none"
+          :modelValue="layoutTheme.layout === 'mix' ? 0 : 1"
+          :options="topMenuStyleOptions"
+          @change="topMenuStyleChange"
+        />
+      </template>
 
       <span v-if="useAppStoreHook().getViewportWidth > 1280">
         <p :class="['mt-5!', pClass]">页宽</p>
